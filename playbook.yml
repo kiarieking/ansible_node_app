@@ -1,0 +1,38 @@
+---
+- hosts: app
+  become: yes
+  remote_user: vagrant
+  vars:
+    node_apps_location: /opt/node
+  tasks:
+    - name: Update apt cache
+      apt:
+        update_cache: yes
+       
+    - name: Install node.js and npm
+      apt:
+        name: npm
+        state: present
+
+    - name: Install forever(to run our node.js app)
+      npm: name=forever state=present global=yes
+
+    - name: Ensure node.js app folder exists
+      file: "path={{ node_apps_location }} state=directory"
+
+    - name: Copy node.js app to server
+      copy: "src=app dest={{ node_apps_location }}"
+
+    - name: Install app dependencies defined in package.json
+      npm: path={{ node_apps_location }}/app
+
+    - name: Check list of running node.js node_apps_location
+      command: /usr/local/bin/forever list
+      register: forever_list
+      changed_when: false
+
+    - name: Start node.js app
+      become: yes
+      become_user: vagrant
+      command: "/usr/local/bin/forever start {{ node_apps_location }}/app/app.js"
+      when: "forever_list.stdout.find('/opt/node/app/app.js') == -1"   
