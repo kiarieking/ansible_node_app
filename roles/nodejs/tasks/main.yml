@@ -1,0 +1,6 @@
+---
+- name: Install node.js and npm 
+  apt: name=npm state=present 
+
+- name: Install forever to monitor our nodejs app 
+  npm: name=forever state=present global=yes

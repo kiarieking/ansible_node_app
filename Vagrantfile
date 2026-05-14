@@ -1,7 +1,7 @@
 Vagrant.configure("2") do |config|
     config.vm.box = "cdsn/debian13"
 
-    config.ssh.insert_key = false
+    config.ssh.insert_key = true
 
     config.vm.synced_folder ".", "/vagrant", disabled: true
 
@@ -11,9 +11,9 @@ Vagrant.configure("2") do |config|
     end
 
 # App server 1
-    config.vm.define "app1" do |app|
-        app.vm.hostname = "orch-app1.test"
-        app.vm.network :private_network, ip: "192.168.56.4"
+    config.vm.define "node" do |app|
+        app.vm.hostname = "node.test"
+        app.vm.network :private_network, ip: "192.168.56.16"
     end
 
 end
