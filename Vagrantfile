@@ -13,7 +13,7 @@ Vagrant.configure("2") do |config|
 # App server 1
     config.vm.define "node" do |app|
         app.vm.hostname = "node.test"
-        app.vm.network :private_network, ip: "192.168.56.16"
+        app.vm.network :private_network, ip: "192.168.56.19"
     end
 
 end
